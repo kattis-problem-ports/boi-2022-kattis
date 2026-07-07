@@ -1,0 +1,128 @@
+\problemname{Art Collections}
+
+While your days as an art thief are long past, this does not mean that you lost
+interest in contemporary art. Unfortunately, you've been pretty busy lately with
+BOI preparations. That's why you have lost track of how the $N$ hottest
+contemporary art collections (conveniently numbered from $1$ to $N$) rank
+according to value. Since simply asking someone would be quite embarrassing, you
+will have to resort to different means: \emph{anonymous online rankings}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\textwidth]{ranked.png}
+\caption*{\emph{``Readers also liked: 13 SHOCKING applications of Dijkstra's
+algorithm computer scientists don't want you to know about!''}}
+\end{figure}
+
+That is, you will repeatedly do the following: You first guess a ranking of the
+$N$ art collections (based on their value, most expensive first), then publish
+this ranking on some website, and finally wait for the collection owners'
+complaints in the comments section. As you don't want to read each individual
+comment, you will only keep track of the total number of complaints you receive.
+Fortunately, the owners' behaviour is very reliable: Each of them will complain
+exactly once for each collection that ranks higher than their own in your guessed
+ranking although it doesn't in the true ranking, but none will complain about
+collections you erroneously guessed to rank lower than theirs. You can assume
+that the values of all collections are distinct.
+
+However, as publishing a ranking puts your anonymity at risk,\footnote{Definitely
+because of your distinctive writing style and not because you have a tendency to
+accidentally sign them with your name.} you only want to publish up to $4\,000$
+guessed rankings before finding the correct ranking of the collections. Write a
+program that helps you to decide which rankings to publish!
+
+\section*{Communication}
+
+This is a communication task. You must implement the function
+\textbf{void solve(int $N$)} where $N$ is as described above. For each testcase,
+this function is called exactly once. Inside \emph{solve}, you can use the
+following other functions provided by the grader:
+
+\begin{itemize}
+  \item \textbf{int publish(std::vector<int> $R$)} publishes a ranking $R$ of the
+  collections on the website. $R$ must be a permutation of the numbers $1$ to $N$
+  with the collections you guess to be more expensive first. The function returns
+  the number of complaints you receive after publishing this ranking. You can
+  call this function at most $4\,000$ times per testcase.
+
+  \item \textbf{void answer(std::vector<int> $R$)} states that you have found the
+  correct ranking $R$ of the collections, in the same format as for
+  \emph{publish}. You must call \emph{answer} exactly once; your program will be
+  automatically terminated afterwards.
+\end{itemize}
+
+If any of your function calls does not satisfy the above constraints, your program
+will be immediately terminated and judged as \textbf{Not correct} for the
+respective testcase. You must not write to standard output or read from standard
+input; otherwise you may receive the verdict \textbf{Security violation!}.
+
+You must include the file \texttt{art.h} in your source code. To test your
+program locally, you can link it with \texttt{sample\_grader.cpp}, which can be
+found in the attachments for this task (see below for a description of the sample
+grader, and see \texttt{sample\_grader.cpp} for instructions on how to run it with
+your program). The attachment also contains a sample implementation as
+\texttt{art\_sample.cpp}.
+
+\section*{Constraints}
+
+We always have $2 \le N \le 4\,000$.
+
+\begin{itemize}
+  \item \textbf{Subtask 1 (5 points).} $N \le 6$
+  \item \textbf{Subtask 2 (15 points).} $N \le 40$
+  \item \textbf{Subtask 3 (15 points).} $N \le 250$
+  \item \textbf{Subtask 4 (15 points).} $N \le 444$
+  \item \textbf{Subtask 5 (20 points).} $N \le 2\,000$
+  \item \textbf{Subtask 6 (30 points).} No further constraints.
+\end{itemize}
+
+\section*{Example Interaction}
+
+Consider a testcase with $N = 3$ where collection $1$ is the most expensive,
+followed by $3$, and then collection $2$ being the least expensive. First, the
+grader calls your function \emph{solve} as \emph{solve}$(3)$. Then, a possible
+interaction between your program and the grader could look as follows:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Your program & Return value & Explanation \\
+\midrule
+\emph{publish}$(\{1, 2, 3\})$ & $1$ & you get a single complaint from the owner of collection $3$ \\
+\emph{publish}$(\{2, 3, 1\})$ & $3$ & you get two complaints from the owner of collection $1$ \\
+             &              & and one from the owner of collection $3$ \\
+\emph{answer}$(\{1, 3, 2\})$ & --- & you are convinced that you have found the correct ranking \\
+             &              & your solution is correct and is accepted \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Grader}
+
+The sample grader first expects on standard input two lines. The first line
+should contain the integer $N$. The second line should contain a list of $N$
+space-separated integers, the correct ranking of the collections in the same
+format as for \emph{publish} and \emph{answer}. Then, the grader calls
+\emph{solve}$(N)$ and writes to standard output a protocol of all grader functions
+called by your program. Upon termination, it writes one of the following messages
+to standard output:
+
+\begin{description}
+  \item[Invalid input.] The input to the grader via standard input was not of the
+  above format.
+  \item[Invalid published ranking.] You called \emph{publish} with invalid
+  parameters.
+  \item[Too many published rankings.] You called \emph{publish} more than
+  $4\,000$ times.
+  \item[No answer.] The function \emph{solve} terminated without calling
+  \emph{answer}.
+  \item[Wrong answer.] You called \emph{answer} with an incorrect ranking.
+  \item[Correct: $p$ published ranking(s).] You called \emph{answer} with the
+  correct ranking and there were $p$ calls to \emph{publish}.
+\end{description}
+
+In contrast, the grader actually used to judge your program will only output
+\textbf{Not correct} (for any of the above errors) or \textbf{Correct}. Both the
+sample grader and the grader used to judge your program will terminate your
+program automatically whenever one of the above errors occurs or after your
+program calls \emph{answer}.

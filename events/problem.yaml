@@ -1,0 +1,13 @@
+uuid: c08accd0-52cc-4d77-8576-089a54499477
+author: Evgeny Vihrov
+source: Baltic Olympiad in Informatics 2022
+source_url: https://www.boi2022.de/
+license: unknown
+type: scoring
+
+limits:
+  time_multiplier: 5
+  memory: 512 # In MiB
+
+grading:
+  show_test_data_groups: true

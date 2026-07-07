@@ -1,0 +1,17 @@
+<encode(1337, 42)
+>send(1)
+<0
+>send(0)
+<0
+>send(1)
+<1
+>send(1)
+<0
+<decode(1337)
+>receive()
+<0
+>receive()
+<0
+>receive()
+<1
+>return {1337, 42}

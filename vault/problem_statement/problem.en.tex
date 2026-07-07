@@ -1,0 +1,71 @@
+\problemname{Uplifting Excursion}
+
+\noindent
+Those events you attended on your arrival day were an exciting opportunity to become familiar again
+with the state of the (contemporary) art. And even more: the rumors you heard there revealed that
+the art collection you are interested in is stored in a secret underwater vault in the nearby Baltic Sea,
+owned by an old L\"ubeck grain merchant family! In memory of your past as an art thief, you decided to
+plan to break into this vault as a relaxing afternoon activity.\footnote{A purely hypothetical heist, of course.}
+
+To break into the vault, you want to use your newly acquired submarine to descend to the crime scene.
+After all, you don't want your submarine to crash into the bottom of the sea or float on the water surface
+where the police could catch you easily!
+
+In order to plan your break-in accordingly, you need to know about the uplift of the art pieces in the
+vault. Skilled as you are, you were able to obtain relevant information.\footnote{It's not your fault that their security system uses a weak hash algorithm, is it?} For every possible uplift $\ell$ you now know how many art pieces $A_\ell$ with that uplift are stored in the vault.
+
+Write a program that uses this information to either calculate the maximum number of art pieces you can
+steal such that their total uplift (obtained by summing the individual uplift of every stolen art piece) is
+exactly $L$ or to decide that this is impossible.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.5\textwidth]{vault.png}
+\end{figure}
+
+\section*{Input}
+The first line of input contains two integers $M$ and $L$, meaning that the uplift of every art piece in the
+vault is between $-M$ and $M$ inclusive and that the total required uplift is $L$.
+
+The next line contains $2M + 1$ integers $A_{-M}, \ldots, A_M$ where $A_\ell$ describes the number of art pieces with
+uplift $\ell$ in the vault.
+
+We always have $1 \le M \le 300$, $-10^{18} \le L \le 10^{18}$, and $0 \le A_\ell \le 10^{12}$.
+
+\section*{Output}
+Your program should output a single line. This line should consist of an integer, the maximum number
+of art pieces you can steal such that their total uplift is exactly $L$, or the string \texttt{impossible} if there is
+no way to achieve this.
+
+\section*{Scoring}
+Your solution will be tested on a set of test groups.
+To earn points for a group, you must pass all test cases in that group.
+
+In the original Baltic Olympiad in Informatics 2022 task, subtasks 3 to 6 each awarded
+$50\%$ of their points for the test cases in which $A_\ell = 0$ for all $\ell < 0$, and the
+remaining $50\%$ for the full set of test cases. Each of these two halves is presented
+below as its own group.
+
+\noindent
+\begin{tabular}{| l | l | p{9cm} |}
+  \hline
+  \textbf{Group} & \textbf{Points} & \textbf{Constraints} \\ \hline
+  $1$ & $5$ & $M, A_\ell \le 50$ \\ \hline
+  $2$ & $15$ & $M, A_\ell \le 100$ \\ \hline
+  $3$ & $10$ & $M \le 30$ and $A_\ell = 0$ for all $\ell < 0$ \\ \hline
+  $4$ & $10$ & $M \le 30$ \\ \hline
+  $5$ & $10$ & $M \le 50$ and $A_\ell = 0$ for all $\ell < 0$ \\ \hline
+  $6$ & $10$ & $M \le 50$ \\ \hline
+  $7$ & $10$ & $M \le 100$ and $A_\ell = 0$ for all $\ell < 0$ \\ \hline
+  $8$ & $10$ & $M \le 100$ \\ \hline
+  $9$ & $10$ & $M \le 300$ and $A_\ell = 0$ for all $\ell < 0$ \\ \hline
+  $10$ & $10$ & No additional constraints. \\ \hline
+\end{tabular}
+
+\section*{Explanation of Sample 1}
+You can steal one art piece each with uplift $-2$, $0$ and $1$ respectively, two art
+pieces with uplift $-1$, and four art pieces with uplift $2$. This results in a total of $1 + 1 + 1 + 2 + 4 = 9$
+stolen art pieces with a total uplift of $1 \cdot (-2) + 1 \cdot 0 + 1 \cdot 1 + 2 \cdot (-1) + 4 \cdot 2 = 5$ as required.
+
+\section*{Explanation of Sample 2}
+It is impossible to steal art pieces such that their total uplift is $5$.

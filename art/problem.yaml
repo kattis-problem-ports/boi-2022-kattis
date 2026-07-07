@@ -1,0 +1,14 @@
+uuid: 7bed8308-055d-49ae-b685-5ff99a9418d9
+source: Baltic Olympiad in Informatics 2022
+source_url: https://www.boi2022.de/
+license: unknown
+type: scoring
+
+validation: custom interactive
+
+limits:
+  time_multiplier: 3
+  memory: 256 # In MiB
+
+grading:
+  show_test_data_groups: true

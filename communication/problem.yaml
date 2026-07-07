@@ -1,0 +1,16 @@
+uuid: cbc06ca8-d591-44de-bc43-19ca8ee44633
+name: Flight to the Ford
+source: Baltic Olympiad in Informatics 2022
+source_url: https://www.boi2022.de/
+license: unknown
+rights_owner: BOI 2022 organizers
+type: scoring
+
+limits:
+  time_multiplier: 3
+  memory: 256 # In MiB
+
+validation: custom interactive score
+
+grading:
+  show_test_data_groups: true

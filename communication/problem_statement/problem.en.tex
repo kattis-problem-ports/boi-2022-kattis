@@ -1,0 +1,138 @@
+\problemname{Flight to the Ford}
+
+Every break-in, even if hypothetical, needs a good escape plan. Thus, you have hired an assistant to
+help you in your escape from the underwater vault you discovered yesterday.
+
+In order for your plan to work, it will be important to communicate with your assistant. More
+precisely, you will need to send them one of $N$ distinct messages (conveniently numbered from
+$1$ to $N$). Unfortunately, your possibilities to send a message are very limited once you're in your fancy
+new submarine: There are only two different types of signals you can send. Therefore, you have to
+encode your message as a sequence of these signals.
+
+However, sending such a signal is a complicated process\footnote{Involving the submarine's torpedo tube, a surprising and elegant application of Dijkstra's algorithm, and a family size spaghetti pack.}
+and can even fail; in this case, the \emph{wrong} signal is sent. \emph{At
+least you can be sure that this will never happen twice in
+a row.} Moreover, you will always know which signal was
+actually sent, and will be able to react accordingly.
+
+\begin{wrapfigure}{r}{0.4\textwidth}
+\centering
+\includegraphics[width=0.38\textwidth]{submarine.png}\\[2pt]
+{\small Obviously the signal displayed in the picture is to be interpreted as the bit $1$.}
+\end{wrapfigure}
+
+You already noticed that it might be impossible to unambiguously communicate a message under these circumstances.
+Hence, you will be happy when your assistant can \emph{determine
+at most two messages that you possibly wanted to communicate}, i.e.\ such that your original message is one of them. You now want to write a program that
+
+\begin{itemize}
+  \item you can use to decide which signals to send to your assistant, \emph{and}
+  \item your assistant can use to determine the two possible messages.
+\end{itemize}
+
+As sending signals from your submarine might raise suspicion,\footnote{It \emph{does} lead to major radio interference as well as deeply disturbed local wildlife after all.} you can send at most $250$ of them.
+Beware moreover that your assistant will have to react to your message quickly. \emph{Thus, they must
+notice when the communication ends without waiting for further signals!}
+
+\section*{Communication}
+
+This is a communication task, in which your program is run several times for each testcase. You have
+to write the following functions; in each run of your submission, precisely one of them will be called,
+\emph{multiple times} and possibly with different parameters:
+
+\begin{itemize}
+  \item The function \texttt{void encode(int $N$, int $X$)} where as above $N$ denotes the number of distinct messages
+    and $X$ is the message you want to communicate, where $1 \le X \le N$. Inside \texttt{encode} you may make
+    up to $250$ calls to the grader function \texttt{int send(int $s$)}; $s$ must be either $0$ or $1$, meaning you want
+    to send signal $s$. The return value of this function tells you which signal was actually sent. This
+    value may differ from $s$, but for any two consecutive calls to \texttt{send} inside the same call to \texttt{encode}
+    this will happen at most once.
+  \item The function \texttt{std::pair<int, int> decode(int $N$)} where $N$ is the same as in \texttt{encode}. For each call to
+    \texttt{encode}, there is one call to \texttt{decode}. Inside \texttt{decode} you may call the grader function \texttt{int receive()}
+    which returns the next signal that was actually sent during the corresponding call of \texttt{encode}. In the end, \texttt{decode}
+    should return a pair of two integers $1 \le a, b \le N$ (the case $a = b$ is allowed) such that the original
+    message was one of $a$ or $b$.
+
+    You will automatically fail a testcase if you call \texttt{receive} inside \texttt{decode} more often than \texttt{send} was
+    called in the respective run of \texttt{encode}. However, you are allowed to call \texttt{receive} fewer times
+    than that.
+\end{itemize}
+
+If any of your function calls does not satisfy the above constraints, your program will be immediately
+terminated and judged as \textbf{Not correct} for the respective testcase. You must not write to standard
+output or read from standard input; otherwise you may receive the verdict \textbf{Security violation!}.
+
+You must include the file \texttt{communication.h} in your source code. To test your program locally, you
+can link it with \texttt{sample\_grader.cpp}, which can be found in the attachments for this task (see
+below for a description of the sample grader, and see \texttt{sample\_grader.cpp} for instructions on how
+to run it with your program). Beware that for simplicity this sample grader does \emph{not} run your program
+twice but instead calls both \texttt{encode} and \texttt{decode} (exactly once) as part of a single run. The attachment
+also contains a sample implementation as \texttt{communication\_sample.cpp}.
+
+\section*{Important technical remarks}
+
+As mentioned above, the functions \texttt{encode} and \texttt{decode} can be called several times per run. Please
+note the following:
+
+\begin{enumerate}
+  \item It is \emph{not} guaranteed that the calls to \texttt{decode} will appear in the same order as the calls to \texttt{encode}.
+  \item The time limit below and the runtime displayed refer to the \emph{average runtime} of all
+    calls to \texttt{encode} and \texttt{decode} in a given run. Put differently, when there are $K$ calls to \texttt{encode} or $K$
+    calls to \texttt{decode} in a given run, then your program must not take more than $K \cdot 0.005\,$s for this
+    run. It is guaranteed that there are at least $50$ calls to \texttt{encode} or \texttt{decode} in each run.
+  \item As usual, the memory limit refers to the maximum memory consumption at any point in time
+    during execution.
+\end{enumerate}
+
+\section*{Constraints}
+
+We always have $3 \le N \le 10^9$.
+
+\section*{Scoring}
+Your solution will be tested on a set of test groups.
+To earn points for a group, you must pass all test cases in that group.
+
+\noindent
+\begin{tabular}{| l | l | p{12cm} |}
+  \hline
+  \textbf{Group} & \textbf{Points} & \textbf{Constraints} \\ \hline
+  $1$ & $15$ & $N = 3$ \\ \hline
+  $2$ & $85$ & No additional constraints. \\ \hline
+\end{tabular}
+
+Your actual score in Group $2$ depends on the maximum number $w_{\max}$ of signals sent over all messages
+in test cases in this group according to the following piecewise linear function (rounded to the unique
+nearest integer):
+
+\begin{center}
+\includegraphics[width=0.55\textwidth]{scoregraph.pdf}
+\end{center}
+
+In particular, to get full score you must not make more than $100$ calls to \texttt{send} per test case.
+
+\section*{Grader}
+
+The sample grader first expects on standard input the integers $N$ and $X$ ($1 \le X \le N$). Then, the grader
+calls \texttt{encode($N$, $X$)} and writes to standard output a protocol of all calls to \texttt{send} by your program. For
+each call to \texttt{send} it expects the return value on standard input.
+
+Afterwards the grader calls \texttt{decode($N$)} and writes to standard output a protocol of all calls to \texttt{receive}
+by your program. Upon termination, it writes one of the following messages to standard output:
+
+\begin{description}
+  \item[Invalid input.] The input to the grader via standard input was not of the above form.
+  \item[Invalid send.] You called \texttt{send} inside \texttt{decode} or you called \texttt{send} with a parameter different from $0$ or $1$.
+  \item[Invalid reply to send.] The return value to \texttt{send} given on standard input was neither $0$ nor $1$, or it differed from the argument to \texttt{send} twice in a row.
+  \item[Looks (and smells) fishy.] You called \texttt{send} more than $250$ times.
+  \item[Invalid receive.] You called \texttt{receive} inside \texttt{encode}.
+  \item[Assistant waiting for Godot.] You called \texttt{receive} more often than \texttt{send}.
+  \item[Invalid answer.] The function \texttt{decode} did not return a pair of integers between $1$ and $N$.
+  \item[Wrong answer.] The pair returned by \texttt{decode} does not contain the original message $X$.
+  \item[Correct: $w$ signal(s) sent.] The pair returned by \texttt{decode} contains the original message $X$ and there were $w$ calls to \texttt{send}.
+\end{description}
+
+In contrast, the grader actually used to judge your program will only output \textbf{Not correct} (for any of
+the above errors) or \textbf{Correct: $w$ signal(s) sent}. Moreover, it is \emph{adaptive}, i.e.\ the parameters $N$ and $X$ as
+well as the return values of \texttt{send} can depend on the behaviour of your program in the current as well as
+in other runs. Both the sample grader and the grader used to judge your program will terminate your
+program automatically whenever one of the above errors occurs.
